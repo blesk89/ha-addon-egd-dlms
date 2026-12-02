@@ -2,7 +2,7 @@ ARG BUILD_FROM
 FROM $BUILD_FROM
 
 # HA base images ship bashio for reading /data/options.json in shell scripts.
-RUN apk add --no-cache python3 py3-pip socat git
+RUN apk add --no-cache python3 py3-pip socat git jq
 
 # Vlastní fork, viz https://github.com/blesk89/egd-dlms.
 #

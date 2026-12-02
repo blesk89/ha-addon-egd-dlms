@@ -9,9 +9,17 @@ BAUD_RATE=$(bashio::config 'baud_rate')
 FRAME_GAP=$(bashio::config 'frame_gap')
 RECORDER_ENABLED=$(bashio::config 'recorder_enabled')
 ASSUME_NO_EXPORT=$(bashio::config 'assume_no_export')
-ANOMALY_FILTER_ENABLED=$(bashio::config 'anomaly_filter_enabled')
-ANOMALY_MAX_POWER_W=$(bashio::config 'anomaly_max_power_w')
-ANOMALY_MAX_ENERGY_JUMP_KWH=$(bashio::config 'anomaly_max_energy_jump_kwh')
+
+# POZOR: bashio::config validuje klíč proti schématu, které zná Supervisor
+# (jeho vlastní interní cache add-on manifestu) - pokud Supervisor neprošel
+# normální update flow pro novou verzi (např. kvůli chybějícímu API tokenu,
+# viz memory project_egd_dlms_power_field_bug.md), vrátí pro nové klíče
+# prázdno i když /data/options.json má správnou hodnotu. Čti proto tyhle 3
+# novější klíče přímo přes jq, ne přes bashio::config, ať to funguje
+# nezávisle na tom, jak byl add-on zaktualizovaný.
+ANOMALY_FILTER_ENABLED=$(jq -r '.anomaly_filter_enabled // true' /data/options.json)
+ANOMALY_MAX_POWER_W=$(jq -r '.anomaly_max_power_w // 8000' /data/options.json)
+ANOMALY_MAX_ENERGY_JUMP_KWH=$(jq -r '.anomaly_max_energy_jump_kwh // 50' /data/options.json)
 
 bashio::log.info "Startuji socat most na ${SERIAL_DEVICE} (baud ${BAUD_RATE})..."
 # POZOR: záměrně BEZ 'fork'. 'fork' spouští nový podproces na každé nové
