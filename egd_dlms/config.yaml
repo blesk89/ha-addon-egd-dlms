@@ -1,5 +1,5 @@
 name: "EGD DLMS Elektroměr"
-version: "1.0.9"
+version: "1.0.10"
 slug: "egd_dlms"
 description: "DLMS/COSEM čtečka HAN výstupu elektroměru EG.D → MQTT (Home Assistant)"
 url: "https://github.com/blesk89/ha-addon-egd-dlms"
@@ -24,6 +24,9 @@ options:
   frame_gap: 0.8
   recorder_enabled: false
   assume_no_export: false
+  anomaly_filter_enabled: true
+  anomaly_max_power_w: 8000
+  anomaly_max_energy_jump_kwh: 50
 schema:
   mqtt_host: "str"
   mqtt_port: "port"
@@ -34,6 +37,9 @@ schema:
   frame_gap: "float"
   recorder_enabled: "bool"
   assume_no_export: "bool"
+  anomaly_filter_enabled: "bool"
+  anomaly_max_power_w: "int"
+  anomaly_max_energy_jump_kwh: "int"
 
 
 

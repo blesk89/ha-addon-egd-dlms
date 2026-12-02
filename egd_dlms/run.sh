@@ -9,6 +9,9 @@ BAUD_RATE=$(bashio::config 'baud_rate')
 FRAME_GAP=$(bashio::config 'frame_gap')
 RECORDER_ENABLED=$(bashio::config 'recorder_enabled')
 ASSUME_NO_EXPORT=$(bashio::config 'assume_no_export')
+ANOMALY_FILTER_ENABLED=$(bashio::config 'anomaly_filter_enabled')
+ANOMALY_MAX_POWER_W=$(bashio::config 'anomaly_max_power_w')
+ANOMALY_MAX_ENERGY_JUMP_KWH=$(bashio::config 'anomaly_max_energy_jump_kwh')
 
 bashio::log.info "Startuji socat most na ${SERIAL_DEVICE} (baud ${BAUD_RATE})..."
 # POZOR: záměrně BEZ 'fork'. 'fork' spouští nový podproces na každé nové
@@ -82,6 +85,11 @@ watchdog:
 runtime:
   directory: /data/runtime
   status_file: status.json
+
+anomaly_filter:
+  enabled: ${ANOMALY_FILTER_ENABLED}
+  max_power_w: ${ANOMALY_MAX_POWER_W}
+  max_energy_jump_kwh: ${ANOMALY_MAX_ENERGY_JUMP_KWH}
 EOF
 
 bashio::log.info "Startuji egd-dlms..."

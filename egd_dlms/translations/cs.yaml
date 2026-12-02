@@ -26,5 +26,14 @@ configuration:
   assume_no_export:
     name: Bez FVE/baterie (zahodit nesmyslnou dodávku do sítě)
     description: Zapni, pokud instalace nemá fotovoltaiku ani baterii a nemůže tedy reálně dodávat proud do sítě. Každé nenulové čtení "dodávka" polí (aktuální dodávka, dodávka L1/L2/L3) se pak zahodí jako podezření na poškozený rámec, místo aby zůstalo viset jako aktuální hodnota senzoru.
+  anomaly_filter_enabled:
+    name: Filtrovat neplausibilní hodnoty výkonu/energie
+    description: Zahodí hodnoty výkonu nad "Max. výkon" a skoky energetických počítadel nad "Max. skok energie" - zachytí falešné shody heuristického parseru na poškozeném rámci.
+  anomaly_max_power_w:
+    name: Max. plausibilní výkon (W)
+    description: Horní mez pro jakékoliv pole typu výkon (odběr/dodávka, L1/L2/L3). Hodnoty nad touto mezí se zahodí jako chybně přečtené.
+  anomaly_max_energy_jump_kwh:
+    name: Max. skok energie za jeden push (kWh)
+    description: Energetické počítadlo nikdy neklesá a neskáče o víc, než tuhle hodnotu, za jeden push (typicky 60s). Větší skok/pokles se zahodí jako chybně přečtený.
 network:
   10001/tcp: Interní TCP most mezi sériovým portem a čtečkou DLMS (není potřeba měnit).

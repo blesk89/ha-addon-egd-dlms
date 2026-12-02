@@ -26,5 +26,14 @@ configuration:
   assume_no_export:
     name: No PV/battery (discard bogus grid export readings)
     description: Enable if the installation has no solar/battery and therefore cannot realistically export power to the grid. Any nonzero reading of the "export" fields (current export, export L1/L2/L3) is then discarded as a suspected corrupted frame instead of being left stuck as the sensor's current value.
+  anomaly_filter_enabled:
+    name: Filter implausible power/energy readings
+    description: Discards power readings above "Max power" and energy counter jumps above "Max energy jump" - catches false-positive matches of the heuristic parser on a corrupted frame.
+  anomaly_max_power_w:
+    name: Max plausible power (W)
+    description: Upper bound for any power-type field (import/export, L1/L2/L3). Values above this are discarded as misread.
+  anomaly_max_energy_jump_kwh:
+    name: Max energy jump per push (kWh)
+    description: An energy counter never decreases and never jumps by more than this in a single push (typically 60s). A larger jump/decrease is discarded as misread.
 network:
   10001/tcp: Internal TCP bridge between the serial port and the DLMS reader (no need to change).
